@@ -51,6 +51,23 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false)
 
+  const handleProjectMove = (event) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const card = event.currentTarget
+    const rect = card.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width
+    const y = (event.clientY - rect.top) / rect.height
+
+    card.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`)
+    card.style.setProperty('--tilt-y', `${(x - 0.5) * 5}deg`)
+  }
+
+  const resetProjectTilt = (event) => {
+    event.currentTarget.style.setProperty('--tilt-x', '0deg')
+    event.currentTarget.style.setProperty('--tilt-y', '0deg')
+  }
+
   return (
     <>
       <header className="site-header">
@@ -118,7 +135,13 @@ function App() {
           </div>
           <div className="project-grid">
             {projects.map((project) => (
-              <a className={`project-card ${project.className}`} href="#contact" key={project.number}>
+              <a
+                className={`project-card ${project.className}`}
+                href="#contact"
+                key={project.number}
+                onMouseMove={handleProjectMove}
+                onMouseLeave={resetProjectTilt}
+              >
                 <div className="project-photo">
                   <img
                     src={`https://images.unsplash.com/${project.image}?auto=format&fit=crop&w=1400&q=85`}
