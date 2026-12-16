@@ -162,17 +162,17 @@ h2 { font-size: clamp(48px, 6.1vw, 86px); font-weight: 400; line-height: .99; le
 .all-work-link { display: flex; justify-content: space-between; margin-top: 80px; padding: 16px 0; border-top: 1px solid #b38e6f; border-bottom: 1px solid #b38e6f; color: #f2f1ee; font-size: 12px; }
 .all-work-link span { display: inline-flex; align-items: center; gap: 6px; color: #f2f1ee; }
 
-.approach { display: grid; grid-template-columns: .88fr 1.12fr; min-height: 820px; background: #b38e6f; }
+.approach { display: grid; grid-template-columns: .88fr 1.12fr; min-height: 820px; background: #f2f1ee; color: #161616; }
 .approach-photo { min-height: 100%; background: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85') center / cover; }
 .approach-content { padding: 68px 12.5% 75px 11%; }
-.approach .section-label { border-color: rgb(22 22 22 / 23%); }
+.approach .section-label { border-color: rgb(22 22 22 / 23%); color: #8f7359; }
 .approach h2 { margin: 82px 0 70px; font-size: clamp(53px, 6.2vw, 83px); }
 .approach h2 em { color: #61182e; }
 .process-list { border-top: 1px solid rgb(22 22 22 / 24%); }
 .process-item { display: grid; grid-template-columns: 39px 1fr; gap: 12px; padding: 21px 0 19px; border-bottom: 1px solid rgb(22 22 22 / 24%); }
 .process-number { padding-top: 3px; color: #61182e; font: 9px var(--mono); }
-.process-item h3 { margin: 0 0 7px; font-size: 14px; font-weight: 500; }
-.process-item p { max-width: 320px; margin: 0; color: #161616; font-size: 11px; line-height: 1.7; }
+.process-item h3 { color: #161616; }
+.process-item p { max-width: 320px; margin: 0; color: #555b52; font-size: 11px; line-height: 1.7; }
 
 .contact { padding-top: 63px; padding-bottom: 47px; background: #61182e; color: #f2f1ee; }
 .contact h2 em { color: #b38e6f; }
