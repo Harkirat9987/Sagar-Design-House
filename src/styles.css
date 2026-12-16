@@ -125,10 +125,10 @@ h2 { font-size: clamp(48px, 6.1vw, 86px); font-weight: 400; line-height: .99; le
 .studio-stats span { color: var(--muted); font: 9px var(--mono); letter-spacing: .025em; text-transform: uppercase; }
 .stat-note { justify-self: end; align-self: center; color: var(--muted); font-size: 12px; line-height: 1.7; }
 
-.work { padding-top: 68px; padding-bottom: 133px; background: #f2f1ee; }
+.work { padding-top: 68px; padding-bottom: 133px; background: #61182e; color: #f2f1ee; }
 .work-heading { display: flex; justify-content: space-between; align-items: end; padding: 68px 0 57px; }
 .work-heading h2 { margin: 0; }
-.work-heading > p { width: 245px; margin: 0 4.6% 7px 25px; color: #666b63; font-size: 13px; line-height: 1.7; }
+.work-heading > p { width: 245px; margin: 0 4.6% 7px 25px; color: #d3c0b1; font-size: 13px; line-height: 1.7; }
 .project-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: start; column-gap: 8.5%; row-gap: 72px; perspective: 1400px; }
 .project-card {
   --tilt-x: 0deg;
@@ -157,10 +157,10 @@ h2 { font-size: clamp(48px, 6.1vw, 86px); font-weight: 400; line-height: .99; le
 .project-card:hover .project-arrow, .project-card:focus-visible .project-arrow { opacity: 1; transform: translateY(0); }
 .project-meta { display: grid; grid-template-columns: 36px 1fr auto; gap: 8px; align-items: start; padding-top: 17px; }
 .project-number, .project-year { padding-top: 4px; color: var(--muted); font: 9px var(--mono); }
-.project-meta h3 { margin: 0 0 5px; color: #161616; font-size: 17px; font-weight: 500; }
-.project-meta p { margin: 0; color: var(--muted); font-size: 11px; }
-.all-work-link { display: flex; justify-content: space-between; margin-top: 80px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #161616; font-size: 12px; }
-.all-work-link span { display: inline-flex; align-items: center; gap: 6px; color: #161616; }
+.project-meta h3 { margin: 0 0 5px; color: #f2f1ee; font-size: 17px; font-weight: 500; }
+.project-meta p, .project-number, .project-year { color: #d3c0b1; }
+.all-work-link { display: flex; justify-content: space-between; margin-top: 80px; padding: 16px 0; border-top: 1px solid #b38e6f; border-bottom: 1px solid #b38e6f; color: #f2f1ee; font-size: 12px; }
+.all-work-link span { display: inline-flex; align-items: center; gap: 6px; color: #f2f1ee; }
 
 .approach { display: grid; grid-template-columns: .88fr 1.12fr; min-height: 820px; background: #b38e6f; }
 .approach-photo { min-height: 100%; background: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85') center / cover; }
