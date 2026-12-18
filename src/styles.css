@@ -81,8 +81,9 @@ button { font: inherit; }
   padding: 28px 4.2vw;
   color: #fff;
 }
-.wordmark { display: flex; align-items: baseline; gap: 5px; width: max-content; font-size: 15px; font-weight: 600; letter-spacing: 0; }
-.wordmark-amp { color: #b38e6f; font-family: var(--display); font-size: 18px; font-weight: 400; }
+.wordmark { display: flex; align-items: center; width: max-content; }
+.wordmark img { display: block; width: 210px; height: auto; }
+.wordmark-amp { display: none; }
 .primary-nav { display: flex; justify-content: center; gap: 31px; font-size: 13px; }
 .primary-nav a { display: inline-flex; align-items: center; gap: 3px; transition: opacity .2s ease; }
 .primary-nav a:hover { opacity: .68; }
@@ -181,8 +182,9 @@ h2 { font-size: clamp(48px, 6.1vw, 86px); font-weight: 400; line-height: .99; le
 .contact-bottom p, .contact-bottom a { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.8; }
 .contact-bottom a { justify-self: end; color: #f2f1ee; }
 .site-footer { display: flex; align-items: center; justify-content: space-between; padding: 21px 4.2vw; color: #d9dbd2; background: #161616; }
-.footer-wordmark { font-size: 12px; font-weight: 600; }
-.footer-wordmark span { color: #b38e6f; font-family: var(--display); font-weight: 400; }
+.footer-wordmark { display: flex; align-items: center; }
+.footer-wordmark img { display: block; width: 150px; height: auto; }
+.footer-wordmark span { display: none; }
 .site-footer > span { color: #a7aaa2; font: 9px var(--mono); }
 
 @keyframes hero-arrive { from { transform: scale(1.07); } to { transform: scale(1.015); } }
@@ -215,6 +217,7 @@ h2 { font-size: clamp(48px, 6.1vw, 86px); font-weight: 400; line-height: .99; le
   html { scroll-padding-top: 62px; }
   .site-header { grid-template-columns: 1fr auto; align-items: center; padding: 21px 6vw; }
   .wordmark { font-size: 14px; }
+  .wordmark img { width: 138px; }
   .header-note { display: none; }
   .menu-toggle { z-index: 7; display: grid; width: 38px; height: 38px; place-items: center; padding: 0; border: 1px solid rgb(255 255 255 / 48%); border-radius: 50%; color: white; background: transparent; }
   .primary-nav { position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 88px 7vw 28px; color: var(--ink); background: var(--paper); opacity: 0; pointer-events: none; transform: translateY(-8px); transition: opacity .2s, transform .2s; }

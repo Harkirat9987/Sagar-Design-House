@@ -71,10 +71,8 @@ function App() {
   return (
     <>
       <header className="site-header">
-        <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Form and Field, home">
-          <span>FORM</span>
-          <span className="wordmark-amp">&</span>
-          <span>FIELD</span>
+        <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Sagar Design House, home">
+          <img src={`${import.meta.env.BASE_URL}sagar-design-house.svg`} alt="Sagar Design House" />
         </a>
         <button
           className="menu-toggle"
@@ -114,7 +112,7 @@ function App() {
           <div className="intro-grid">
             <h2>We make places<br />that <em>make sense.</em></h2>
             <div className="intro-copy">
-              <p className="intro-lede">Form & Field is an independent architecture practice working at the intersection of clarity, craft, and care.</p>
+              <p className="intro-lede">Sagar Design House is an independent architecture practice working at the intersection of clarity, craft, and care.</p>
               <p>From a quiet home in the woods to a lively neighborhood workspace, we bring a thoughtful, hands-on approach to every scale. Our work starts with listening and ends with places people feel good being in.</p>
               <a className="text-link" href="#approach">A little about how we work <ArrowUpRight size={15} /></a>
             </div>
@@ -192,9 +190,11 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <a className="footer-wordmark" href="#top">FORM <span>&</span> FIELD</a>
+        <a className="footer-wordmark" href="#top" aria-label="Sagar Design House, back to top">
+          <img src={`${import.meta.env.BASE_URL}sagar-design-house.svg`} alt="Sagar Design House" />
+        </a>
         <span>Architecture shaped around life.</span>
-        <span>© 2025 Form & Field Studio</span>
+        <span>© 2026 Sagar Design House</span>
       </footer>
     </>
   )
