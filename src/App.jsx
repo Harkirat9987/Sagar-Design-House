@@ -1,72 +1,48 @@
-import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { useState } from 'react'
 
 const projects = [
   {
     number: '01',
-    name: 'The Still House',
-    type: 'Private residence · Catskills, NY',
-    year: '2025',
     image: 'photo-1600607687939-ce8a6c25118c',
-    alt: 'Quiet modern home framed by trees and natural light',
-    className: 'project-image-tall',
+    alt: 'Contemporary home framed by trees and natural light',
   },
   {
     number: '02',
-    name: 'Northline Workspace',
-    type: 'Workplace · Brooklyn, NY',
-    year: '2024',
-    image: 'photo-1497366754035-f200968a6e72',
-    alt: 'Warm, light-filled collaborative studio interior',
-    className: 'project-image-wide',
+    image: 'photo-1600210492486-724fe5c67fb0',
+    alt: 'Thoughtful interior with warm materials and soft light',
   },
   {
     number: '03',
-    name: 'Courtyard No. 8',
-    type: 'Residential · Hudson Valley, NY',
-    year: '2024',
     image: 'photo-1600566753086-00f18fb6b3ea',
-    alt: 'Textured contemporary home opening onto a garden',
-    className: 'project-image-wide',
+    alt: 'Modern home opening onto a quiet garden',
   },
   {
     number: '04',
-    name: 'A Field of Light',
-    type: 'Hospitality · Rhinebeck, NY',
-    year: '2023',
-    image: 'photo-1600210492486-724fe5c67fb0',
-    alt: 'Calm hospitality interior with considered natural materials',
-    className: 'project-image-tall',
+    image: 'photo-1600607687920-4e2a09cf159d',
+    alt: 'Carefully detailed residential interior',
   },
 ]
 
-const process = [
-  ['01', 'Listen closely', 'We begin with the people, the place, and the small details that make a brief matter.'],
-  ['02', 'Find the form', 'Research and clear conversations turn early instincts into a shared direction.'],
-  ['03', 'Make it real', 'A considered set of drawings carries the idea from first sketch to finished place.'],
+const services = [
+  {
+    number: '01',
+    title: 'Architecture',
+    description:
+      'Creating spaces that respond to their surroundings, serve their purpose and find a meaningful relationship with the people who inhabit them.',
+  },
+  {
+    number: '02',
+    title: 'Interior Design',
+    description:
+      'Shaping interiors through an understanding of space, material, light and detail, creating environments that feel as considered as they look.',
+  },
 ]
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
-
-  const handleProjectMove = (event) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const card = event.currentTarget
-    const rect = card.getBoundingClientRect()
-    const x = (event.clientX - rect.left) / rect.width
-    const y = (event.clientY - rect.top) / rect.height
-
-    card.style.setProperty('--tilt-x', `${(0.5 - y) * 5}deg`)
-    card.style.setProperty('--tilt-y', `${(x - 0.5) * 5}deg`)
-  }
-
-  const resetProjectTilt = (event) => {
-    event.currentTarget.style.setProperty('--tilt-x', '0deg')
-    event.currentTarget.style.setProperty('--tilt-y', '0deg')
-  }
 
   return (
     <>
@@ -85,116 +61,156 @@ function App() {
         </button>
         <nav className={menuOpen ? 'primary-nav is-open' : 'primary-nav'} aria-label="Main navigation">
           <a href="#work" onClick={closeMenu}>Work</a>
-          <a href="#studio" onClick={closeMenu}>Studio</a>
-          <a href="#approach" onClick={closeMenu}>Approach</a>
+          <a href="#services" onClick={closeMenu}>Explorations</a>
+          <a href="#about" onClick={closeMenu}>About</a>
           <a href="#contact" onClick={closeMenu}>Contact <ArrowUpRight size={13} /></a>
         </nav>
-        <span className="header-note">Brooklyn · New York</span>
+        <span className="header-note">Yamunanagar · India</span>
       </header>
 
       <main id="top">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-image" role="img" aria-label="Sculptural modern residence beneath a wide open sky" />
-          <div className="hero-shade" />
-          <div className="hero-kicker"><span className="status-dot" /> Independent architecture studio <span>Est. 2012</span></div>
-          <div className="hero-bottom">
-            <h1 id="hero-title">Space to<br /><em>belong.</em></h1>
-            <div className="hero-caption">
-              <p>Architecture for a life<br />well considered.</p>
-              <a className="round-link" href="#studio" aria-label="Explore the studio"><ArrowDownRight size={19} strokeWidth={1.4} /></a>
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="eyebrow-mark" /> Independent design practice</p>
+            <h1 id="hero-title">Beyond the ordinary. Into the <em>possibilities</em> of design.</h1>
+            <div className="hero-bottom">
+              <p>An independent design practice exploring the relationship between space, form and the way we experience the world around us.</p>
+              <a className="scroll-cue" href="#about">
+                <span>Scroll for more</span>
+                <ArrowDown size={16} strokeWidth={1.4} />
+              </a>
             </div>
           </div>
-          <div className="hero-index"><span>01</span><span className="index-line" /><span>04</span></div>
+          <div className="hero-visual">
+            <div className="hero-image" role="img" aria-label="Sculptural architecture set in a quiet natural landscape" />
+            <span className="hero-image-caption">Space · Form · Experience</span>
+            <span className="hero-image-index">SDH / 2026</span>
+          </div>
+          <div className="hero-side-note">A practice built around curiosity</div>
         </section>
 
-        <section className="intro section-pad" id="studio">
-          <div className="section-label"><span>01 / The studio</span><span>Small by design, open by nature</span></div>
+        <section className="intro section-pad" id="about">
+          <div className="section-label"><span>01 / The studio</span><span>Curiosity, context, possibility</span></div>
           <div className="intro-grid">
-            <h2>We make places<br />that <em>make sense.</em></h2>
+            <h2>A practice built<br />around <em>curiosity.</em></h2>
             <div className="intro-copy">
-              <p className="intro-lede">Sagar Design House is an independent architecture practice working at the intersection of clarity, craft, and care.</p>
-              <p>From a quiet home in the woods to a lively neighborhood workspace, we bring a thoughtful, hands-on approach to every scale. Our work starts with listening and ends with places people feel good being in.</p>
-              <a className="text-link" href="#approach">A little about how we work <ArrowUpRight size={15} /></a>
+              <p className="intro-lede">Sagar Design House is a design practice studio driven by curiosity, context and a constant desire to explore.</p>
+              <p>Working across architecture and interior spaces, the studio approaches every project as an opportunity to question conventions, discover new perspectives and create meaningful experiences.</p>
+              <p>For us, design goes beyond what meets the eye. It's about the ideas, intentions and details that give a space its identity.</p>
+              <a className="text-link" href="#philosophy">More About the Studio <ArrowUpRight size={15} /></a>
             </div>
           </div>
-          <div className="studio-stats">
-            <div><strong>12</strong><span>Years of practice</span></div>
-            <div><strong>38</strong><span>Places made</span></div>
-            <div><strong>06</strong><span>People, always</span></div>
-            <div className="stat-note">Rooted in Brooklyn.<br />Working wherever we’re needed.</div>
+          <div className="intro-note">
+            <span className="note-number">01—02</span>
+            <p>Design goes beyond<br />what meets the eye.</p>
+            <span className="note-rule" />
           </div>
         </section>
 
         <section className="work section-pad" id="work">
-          <div className="section-label"><span>02 / Selected work</span><span>2023 — 2025</span></div>
+          <div className="section-label"><span>02 / Selected works</span><span>A collection in progress</span></div>
           <div className="work-heading">
-            <h2>A few things<br /><em>we’ve made.</em></h2>
-            <p>Each project is a conversation between its setting, its purpose, and the people who bring it to life.</p>
+            <h2>Spaces, ideas &<br /><em>everything in between.</em></h2>
+            <p>A selection of work shaped by place, purpose and the people who bring it to life.</p>
           </div>
           <div className="project-grid">
             {projects.map((project) => (
-              <a
-                className={`project-card ${project.className}`}
-                href="#contact"
-                key={project.number}
-                onMouseMove={handleProjectMove}
-                onMouseLeave={resetProjectTilt}
-              >
-                <div className="project-photo">
+              <article className="project-card" key={project.number}>
+                <a className="project-photo" href="#contact" aria-label={`Discuss a project like this, ${project.number}`}>
                   <img
                     src={`https://images.unsplash.com/${project.image}?auto=format&fit=crop&w=1400&q=85`}
                     alt={project.alt}
                     loading="lazy"
                   />
                   <span className="project-arrow"><ArrowUpRight size={18} strokeWidth={1.5} /></span>
-                </div>
-                <div className="project-meta">
                   <span className="project-number">{project.number}</span>
-                  <div><h3>{project.name}</h3><p>{project.type}</p></div>
-                  <span className="project-year">{project.year}</span>
+                </a>
+                <div className="project-meta">
+                  <h3>Project name</h3>
+                  <div className="project-details">
+                    <span>Project category</span>
+                    <span>Location</span>
+                    <span>Year</span>
+                  </div>
                 </div>
-              </a>
+              </article>
             ))}
           </div>
-          <a className="all-work-link" href="#contact">Have a project in mind? <span>Let’s talk <ArrowUpRight size={15} /></span></a>
+          <a className="all-work-link" href="#contact">Explore all projects <span><ArrowUpRight size={17} /></span></a>
         </section>
 
-        <section className="approach" id="approach">
-          <div className="approach-photo" role="img" aria-label="Sunlight falling across a carefully detailed architectural interior" />
-          <div className="approach-content">
-            <div className="section-label"><span>03 / Our approach</span><span>A thoughtful process</span></div>
-            <h2>Good work<br />starts with<br /><em>good questions.</em></h2>
-            <div className="process-list">
-              {process.map(([number, title, description]) => (
-                <article className="process-item" key={number}>
-                  <span className="process-number">{number}</span>
-                  <div><h3>{title}</h3><p>{description}</p></div>
-                </article>
-              ))}
+        <section className="services section-pad" id="services">
+          <div className="section-label"><span>03 / What we do</span><span>From the first idea to the finer details</span></div>
+          <div className="services-heading">
+            <h2>Design at<br /><em>every scale.</em></h2>
+            <p>We work across different scales of design, bringing together thoughtful planning, creative exploration and a considered approach to every project.</p>
+          </div>
+          <div className="service-list">
+            {services.map((service) => (
+              <article className="service-item" key={service.number}>
+                <span className="service-number">{service.number}</span>
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <ArrowDownRight className="service-arrow" size={23} strokeWidth={1.2} />
+              </article>
+            ))}
+          </div>
+          <a className="text-link" href="#contact">Discuss a Project <ArrowUpRight size={15} /></a>
+        </section>
+
+        <section className="philosophy" id="philosophy">
+          <div className="philosophy-image" role="img" aria-label="Tactile architectural materials in warm, natural light">
+            <span>Thoughtful by nature</span>
+          </div>
+          <div className="philosophy-content">
+            <div className="section-label"><span>04 / Design philosophy</span><span>Listen · Observe · Explore</span></div>
+            <h2>Good design begins with asking <em>better questions.</em></h2>
+            <div className="philosophy-copy">
+              <p>We believe every design has a story waiting to unfold. Our process begins with listening, observing and understanding the context before arriving at solutions.</p>
+              <p>Through research, experimentation and thoughtful decision-making, we explore possibilities that go beyond the obvious. We pay attention to the larger picture as much as the smallest detail, allowing each idea to evolve into something purposeful, personal and lasting.</p>
+              <p>Because for us, the process of thinking is just as important as what eventually takes shape.</p>
             </div>
+            <span className="philosophy-mark">SDH</span>
           </div>
         </section>
 
         <section className="contact section-pad" id="contact">
-          <div className="section-label"><span>04 / Start a conversation</span><span>Currently welcoming select projects</span></div>
+          <div className="section-label"><span>05 / Start a conversation</span><span>Yamunanagar · India</span></div>
           <div className="contact-body">
-            <h2>Have a place<br />in <em>mind?</em></h2>
-            <a className="contact-link" href="mailto:hello@formandfield.studio">Tell us about it <ArrowUpRight size={18} strokeWidth={1.5} /></a>
+            <p className="contact-overline">Good things often begin with a conversation.</p>
+            <h2>Have an idea?<br /><em>Let's give it space.</em></h2>
+            <a className="contact-link" href="#contact-details">
+              Start a Conversation <ArrowUpRight size={18} strokeWidth={1.5} />
+            </a>
           </div>
-          <div className="contact-bottom">
-            <p>hello@formandfield.studio<br />+1 718 555 0142</p>
-            <p>Brooklyn, New York<br />Working across the Northeast</p>
-            <a href="#top">Back to top ↑</a>
+          <p className="contact-subcopy">Whether you're planning a new project, exploring an interesting collaboration or simply have an idea you'd like to discuss, we'd love to hear from you.</p>
+          <div className="contact-details" id="contact-details">
+            <p><span>Email</span>Studio email to be added</p>
+            <p><span>Phone</span>Contact number to be added</p>
+            <p><span>Location</span>Yamunanagar, India</p>
           </div>
         </section>
       </main>
 
       <footer className="site-footer">
-        <a className="footer-wordmark" href="#top" aria-label="Sagar Design House, back to top">
-          <img src={`${import.meta.env.BASE_URL}sagar-design-house.svg`} alt="Sagar Design House" />
-        </a>
-        <span>Architecture shaped around life.</span>
-        <span>© 2026 Sagar Design House</span>
+        <div className="footer-main">
+          <a className="footer-wordmark" href="#top" aria-label="Sagar Design House, back to top">
+            <img src={`${import.meta.env.BASE_URL}sagar-design-house.svg`} alt="Sagar Design House" />
+          </a>
+          <p>An independent design practice exploring architecture, interiors and the possibilities of design.</p>
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <a href="#work">Work</a>
+            <a href="#services">Explorations</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div className="footer-contact"><span>Based in</span><p>Yamunanagar, India</p><a href="#contact">Start a conversation <ArrowUpRight size={13} /></a></div>
+        </div>
+        <div className="footer-bottom">
+          <span>Made with thought. Always exploring.</span>
+          <span>Website Design by @nemodesignstudios</span>
+          <span>© 2026 Sagar Design House. All rights reserved.</span>
+        </div>
       </footer>
     </>
   )
