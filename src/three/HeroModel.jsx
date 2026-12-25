@@ -35,7 +35,7 @@ function buildParts() {
       parts.push({
         pos: [upper.pos[0] + x, bottom + height / 2, upper.pos[2] + z],
         size: [0.055, height, 0.055],
-        color: '#4a4a45',
+        color: '#3a2a27',
         level: i - 0.5,
         thin: true,
       })
@@ -128,7 +128,7 @@ function Model() {
     g.rotation.x = damp(g.rotation.x, -pointer.y * 0.06, 2.6, dt)
     g.position.y = Math.sin(t * 0.7) * 0.04 - runtime.explode * 0.6
 
-    const fit = Math.min(size.width / 8.6, size.height / 7.6)
+    const fit = Math.min(size.width / 6.6, size.height / 6.4)
     camera.zoom = damp(camera.zoom, fit / (1 + runtime.explode * 0.45), 4, dt)
     camera.updateProjectionMatrix()
   })

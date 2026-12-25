@@ -1,14 +1,16 @@
-import { ArrowDownRight, ArrowUpRight, Menu, Plus, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import Preloader from './Preloader.jsx'
-import { useScrollDepth, useSmoothScroll, useTilt } from './motion.js'
+import ProjectCarousel from './ProjectCarousel.jsx'
+import InquiryForm from './InquiryForm.jsx'
+import { useScrollDepth, useSmoothScroll } from './motion.js'
 import { hasWebGL, markReady } from './three/runtime.js'
 
 const HeroModel = lazy(() => import('./three/HeroModel.jsx'))
 const ImagePlane = lazy(() => import('./three/ImagePlane.jsx'))
 const ContactSpace = lazy(() => import('./three/ContactSpace.jsx'))
 
-const HERO_IMAGE = 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2400&q=88'
+const HERO_IMAGE = `${import.meta.env.BASE_URL}hero-visual.jpg`
 
 const projects = [
   {
@@ -31,6 +33,16 @@ const projects = [
     image: 'photo-1600607687920-4e2a09cf159d',
     alt: 'Carefully detailed residential interior',
   },
+  {
+    number: '05',
+    image: 'photo-1600566753190-17f0baa2a6c3',
+    alt: 'Open living space with natural materials',
+  },
+  {
+    number: '06',
+    image: 'photo-1616594039964-ae9021a400a0',
+    alt: 'Calm interior with layered textures',
+  },
 ]
 
 const services = [
@@ -48,36 +60,14 @@ const services = [
   },
 ]
 
-function ProjectCard({ project }) {
-  const tilt = useTilt(6)
-
-  return (
-    <article className="project-card reveal-item">
-      <a ref={tilt} className="project-photo tilt" href="#contact" aria-label={`Discuss a project like this, ${project.number}`}>
-        <img
-          src={`https://images.unsplash.com/${project.image}?auto=format&fit=crop&w=1400&q=85`}
-          alt={project.alt}
-          loading="lazy"
-        />
-        <span className="tilt-glare" aria-hidden="true" />
-        <span className="project-number">{project.number}</span>
-        <span className="project-arrow"><ArrowUpRight size={18} strokeWidth={1.5} /></span>
-      </a>
-      <div className="project-meta">
-        <h3>Project name</h3>
-        <div className="project-details"><span>Project category</span><span>Location</span><span>Year</span></div>
-      </div>
-    </article>
-  )
-}
-
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [ready, setReady] = useState(false)
   const [webgl] = useState(hasWebGL)
   const [heroGl, setHeroGl] = useState('pending')
   const heroVisual = useRef(null)
-  const introTilt = useTilt(4)
+  const [inquiryOpen, setInquiryOpen] = useState(false)
+  const closeInquiry = useCallback(() => setInquiryOpen(false), [])
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -132,9 +122,15 @@ function App() {
       <Preloader onReveal={reveal} />
       <header className="site-header">
         <a className="wordmark" href="#top" onClick={closeMenu} aria-label="Sagar Design House, home">
-          <img src={`${import.meta.env.BASE_URL}sagar-design-house.svg`} alt="Sagar Design House" />
+          <img src={`${import.meta.env.BASE_URL}sagar-design-house-logo.png`} alt="Sagar Design House" />
         </a>
-        <span className="header-note">Independent design practice · Yamunanagar, India</span>
+        <nav className="header-nav" aria-label="Primary">
+          <a href="#about"><span>About Us</span></a>
+          <a href="#work"><span>Our Works</span></a>
+          <a href="#services"><span>Services</span></a>
+          <a href="#philosophy"><span>Explorations</span></a>
+        </nav>
+        <a className="header-cta pill-cta pill-cta--sm" href="#contact"><span>Contact Us</span><span className="pill-cta-icon"><ArrowUpRight size={16} strokeWidth={1.6} /></span></a>
         <button
           className="menu-toggle"
           type="button"
@@ -148,12 +144,12 @@ function App() {
         </button>
         <nav id="site-menu" className={menuOpen ? 'primary-nav is-open' : 'primary-nav'} aria-label="Main navigation" aria-hidden={!menuOpen}>
           <div className="menu-links">
-            <a href="#about" onClick={closeMenu}><span>01</span>Studio <ArrowUpRight size={20} /></a>
-            <a href="#services" onClick={closeMenu}><span>02</span>Services <ArrowUpRight size={20} /></a>
-            <a href="#work" onClick={closeMenu}><span>03</span>Selected work <ArrowUpRight size={20} /></a>
-            <a href="#contact" onClick={closeMenu}><span>04</span>Contact <ArrowUpRight size={20} /></a>
+            <a href="#about" onClick={closeMenu}><span>01</span>About Us <ArrowUpRight size={20} /></a>
+            <a href="#work" onClick={closeMenu}><span>02</span>Our Works <ArrowUpRight size={20} /></a>
+            <a href="#services" onClick={closeMenu}><span>03</span>Services <ArrowUpRight size={20} /></a>
+            <a href="#philosophy" onClick={closeMenu}><span>04</span>Explorations <ArrowUpRight size={20} /></a>
+            <a href="#contact" onClick={closeMenu}><span>05</span>Contact Us <ArrowUpRight size={20} /></a>
           </div>
-          <div className="menu-bottom"><span>Architecture · Interior design</span><span>Yamunanagar, India</span></div>
         </nav>
       </header>
 
@@ -164,23 +160,10 @@ function App() {
               <HeroModel className="hero-scene" />
             </Suspense>
           )}
-          <div className="hero-topline">
-            <span>Independent design practice</span>
-            <span>Yamunanagar · India</span>
-          </div>
           <h1 id="hero-title">
             <span>Beyond the ordinary.</span>
-            <span>Into the <em>possibilities</em> of design.</span>
+            <span>Into the <em>possibilities of design.</em></span>
           </h1>
-          <div className="hero-disciplines" aria-label="Studio disciplines">
-            <a href="#services"><span>Architecture</span><Plus size={17} strokeWidth={1.2} /><span className="discipline-explore">Explore</span></a>
-            <a href="#services"><span>Interior Design</span><Plus size={17} strokeWidth={1.2} /><span className="discipline-explore">Explore</span></a>
-            <a href="#philosophy"><span>Design Explorations</span><Plus size={17} strokeWidth={1.2} /><span className="discipline-explore">Discover</span></a>
-          </div>
-          <div className="hero-meta">
-            <div><span className="meta-label">Our perspective</span><p>Space, form and the way we experience the world.</p></div>
-            <a className="outline-link" href="#contact">Start a conversation <Plus size={17} /></a>
-          </div>
         </section>
 
         <section
@@ -201,47 +184,34 @@ function App() {
               />
             </Suspense>
           )}
-          <span className="hero-image-caption">Sagar Design House <span>—</span> Architecture & interiors</span>
-          <a className="hero-scroll" href="#about" aria-label="Scroll to studio introduction"><ArrowDownRight size={20} strokeWidth={1.3} /></a>
         </section>
 
         <section className="intro section-pad" id="about" data-reveal>
-          <div className="section-label reveal-item"><span>01 / The studio</span><span>A practice built around curiosity</span></div>
           <div className="intro-grid">
             <h2 className="reveal-item">A practice built<br />around <em>curiosity.</em></h2>
             <div className="intro-copy reveal-item">
-              <p className="intro-lede">Sagar Design House is a design practice studio driven by curiosity, context and a constant desire to explore.</p>
-              <p>Working across architecture and interior spaces, the studio approaches every project as an opportunity to question conventions, discover new perspectives and create meaningful experiences.</p>
-              <p>For us, design goes beyond what meets the eye. It's about the ideas, intentions and details that give a space its identity.</p>
-              <a className="text-link" href="#philosophy">More about the studio <ArrowUpRight size={15} /></a>
+              <p className="intro-lede">Sagar Design House is a design practice studio driven by curiosity, context and a constant desire to explore. Working across architecture and interior spaces, the studio approaches every project as an opportunity to question conventions, discover new perspectives and create meaningful experiences.</p>
+              <a className="pill-cta intro-cta" href="#philosophy"><span>More About the Studio</span><span className="pill-cta-icon"><ArrowUpRight size={18} strokeWidth={1.6} /></span></a>
             </div>
           </div>
-          <div className="intro-image-frame depth-tilt" data-depth>
-            <div ref={introTilt} className="intro-image tilt" role="img" aria-label="Quiet architectural interior shaped by natural light">
-              <span className="tilt-glare" aria-hidden="true" />
-              <span>Thoughtful spaces, made to be lived in</span>
-            </div>
+          <div className="intro-image-frame">
+            <div className="intro-image" role="img" aria-label="Quiet architectural interior shaped by natural light" />
           </div>
         </section>
 
         <section className="work section-pad" id="work" data-reveal>
-          <div className="section-label reveal-item"><span>02 / Selected works</span><span>Spaces, ideas & everything in between</span></div>
           <div className="work-heading reveal-item">
-            <h2>Every space starts<br />with a <em>point of view.</em></h2>
-            <p>A selection of work shaped by place, purpose and the people who bring it to life.</p>
+            <h2>Spaces, ideas &amp;<br /><em>everything in between.</em></h2>
+            <a className="pill-cta work-cta" href="#contact"><span>Explore All Projects</span><span className="pill-cta-icon"><ArrowUpRight size={18} strokeWidth={1.6} /></span></a>
           </div>
-          <div className="project-grid">
-            {projects.map((project) => (
-              <ProjectCard project={project} key={project.number} />
-            ))}
+          <div className="reveal-item">
+            <ProjectCarousel projects={projects} />
           </div>
-          <a className="all-work-link reveal-item" href="#contact">Explore all projects <ArrowUpRight size={17} /></a>
         </section>
 
         <section className="services section-pad" id="services" data-reveal>
-          <div className="section-label reveal-item"><span>03 / What we do</span><span>From the first idea to the finer details</span></div>
           <div className="services-heading reveal-item">
-            <h2>Design at<br /><em>every scale.</em></h2>
+            <h2><span>From the First</span><span>Idea to the</span><em>Finer Details</em></h2>
             <p>We work across different scales of design, bringing together thoughtful planning, creative exploration and a considered approach to every project.</p>
           </div>
           <div className="service-list">
@@ -254,23 +224,16 @@ function App() {
               </a>
             ))}
           </div>
-          <a className="text-link reveal-item" href="#contact">Discuss a project <ArrowUpRight size={15} /></a>
+          <a className="pill-cta reveal-item" href="#contact"><span>Discuss a Project</span><span className="pill-cta-icon"><ArrowUpRight size={20} strokeWidth={1.6} /></span></a>
         </section>
 
         <section className="philosophy section-pad" id="philosophy" data-reveal>
-          <div className="section-label reveal-item"><span>04 / Design philosophy</span><span>Listen · Observe · Explore</span></div>
           <div className="philosophy-grid">
             <h2 className="reveal-item">Good design begins with asking <em>better questions.</em></h2>
             <div className="philosophy-copy reveal-item">
               <p>We believe every design has a story waiting to unfold. Our process begins with listening, observing and understanding the context before arriving at solutions.</p>
               <p>Through research, experimentation and thoughtful decision-making, we explore possibilities that go beyond the obvious. We pay attention to the larger picture as much as the smallest detail, allowing each idea to evolve into something purposeful, personal and lasting.</p>
-              <p>Because for us, the process of thinking is just as important as what eventually takes shape.</p>
             </div>
-          </div>
-          <div className="principle-strip reveal-item">
-            <div><span>01</span><strong>Listen closely</strong></div>
-            <div><span>02</span><strong>Read the context</strong></div>
-            <div><span>03</span><strong>Refine every detail</strong></div>
           </div>
         </section>
 
@@ -280,17 +243,9 @@ function App() {
               <ContactSpace className="contact-scene" />
             </Suspense>
           )}
-          <div className="section-label reveal-item"><span>05 / Start a conversation</span><span>Yamunanagar · India</span></div>
           <div className="contact-body reveal-item">
-            <p className="contact-overline">Good things often begin with a conversation.</p>
             <h2>Have an idea?<br /><em>Let's give it space.</em></h2>
-            <a className="contact-link" href="#contact-details">Start a conversation <ArrowUpRight size={18} strokeWidth={1.5} /></a>
-          </div>
-          <p className="contact-subcopy reveal-item">Whether you're planning a new project, exploring an interesting collaboration or simply have an idea you'd like to discuss, we'd love to hear from you.</p>
-          <div className="contact-details reveal-item" id="contact-details">
-            <p><span>Email</span>Studio email to be added</p>
-            <p><span>Phone</span>Contact number to be added</p>
-            <p><span>Location</span>Yamunanagar, India</p>
+            <button className="pill-cta contact-cta" type="button" aria-haspopup="dialog" onClick={() => setInquiryOpen(true)}><span>Start a Conversation</span><span className="pill-cta-icon"><ArrowUpRight size={18} strokeWidth={1.6} /></span></button>
           </div>
         </section>
       </main>
@@ -298,16 +253,19 @@ function App() {
       <footer className="site-footer" data-reveal>
         <div className="footer-main reveal-item">
           <a className="footer-wordmark" href="#top" aria-label="Sagar Design House, back to top">
-            <img src={`${import.meta.env.BASE_URL}sagar-design-house.svg`} alt="Sagar Design House" />
+            <img src={`${import.meta.env.BASE_URL}sagar-design-house-logo.png`} alt="Sagar Design House" />
           </a>
-          <p>An independent design practice exploring architecture, interiors and the possibilities of design.</p>
           <nav className="footer-nav" aria-label="Footer navigation">
             <a href="#work">Work</a>
-            <a href="#services">Explorations</a>
+            <a href="#philosophy">Explorations</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
-          <div className="footer-contact"><span>Based in</span><p>Yamunanagar, India</p><a href="#contact">Start a conversation <ArrowUpRight size={13} /></a></div>
+          <div className="footer-contact" id="contact-details">
+            <p><span>Email:</span> [Studio Email]</p>
+            <p><span>Phone:</span> [Contact Number]</p>
+            <p><span>Location:</span> Yamunanagar, India</p>
+          </div>
         </div>
         <div className="footer-bottom reveal-item">
           <span>Made with thought. Always exploring.</span>
@@ -315,6 +273,8 @@ function App() {
           <span>© 2026 Sagar Design House. All rights reserved.</span>
         </div>
       </footer>
+
+      <InquiryForm open={inquiryOpen} onClose={closeInquiry} />
     </>
   )
 }

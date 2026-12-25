@@ -30,7 +30,7 @@ function Colonnade() {
     const group = new THREE.Group()
     const archGeometry = new THREE.BufferGeometry().setFromPoints(archPoints(2.6, 3.6))
     const arches = Array.from({ length: ARCH_COUNT }, () => {
-      const material = new THREE.LineBasicMaterial({ color: palette.rose, transparent: true, opacity: 0.8 })
+      const material = new THREE.LineBasicMaterial({ color: palette.wine, transparent: true, opacity: 0.8 })
       const line = new THREE.Line(archGeometry, material)
       group.add(line)
       return line
@@ -40,7 +40,7 @@ function Colonnade() {
     const railPoints = []
     ;[-1.3, -0.45, 0.45, 1.3].forEach((x) => railPoints.push(new THREE.Vector3(x, -1.8, NEAR_Z), new THREE.Vector3(x, -1.8, NEAR_Z - DEPTH)))
     const railGeometry = new THREE.BufferGeometry().setFromPoints(railPoints)
-    const railMaterial = new THREE.LineBasicMaterial({ color: palette.rose, transparent: true, opacity: 0.28 })
+    const railMaterial = new THREE.LineBasicMaterial({ color: palette.wine, transparent: true, opacity: 0.22 })
     group.add(new THREE.LineSegments(railGeometry, railMaterial))
 
     // Drifting dust
@@ -53,7 +53,7 @@ function Colonnade() {
     }
     const dustGeometry = new THREE.BufferGeometry()
     dustGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    const dustMaterial = new THREE.PointsMaterial({ color: palette.paperLight, size: 0.03, transparent: true, opacity: 0.55, depthWrite: false })
+    const dustMaterial = new THREE.PointsMaterial({ color: palette.wine, size: 0.03, transparent: true, opacity: 0.35, depthWrite: false })
     const dust = new THREE.Points(dustGeometry, dustMaterial)
     group.add(dust)
 
@@ -81,15 +81,15 @@ function Colonnade() {
       arch.position.z = z
       // fade in from the fog, fade out just before passing the camera
       const nearFade = THREE.MathUtils.clamp((NEAR_Z - z) / 1.6, 0, 1)
-      arch.material.opacity = 0.6 * nearFade
+      arch.material.opacity = 0.75 * nearFade
     })
     scene.dust.position.y = Math.sin(t * 0.15) * 0.3
     scene.dust.rotation.z = t * 0.01
 
     const cam = state.camera
-    cam.position.x = damp(cam.position.x, -1.6 + pointer.x * 0.6, 2.2, dt)
+    cam.position.x = damp(cam.position.x, -2.6 + pointer.x * 0.5, 2.2, dt)
     cam.position.y = damp(cam.position.y, 0.1 + pointer.y * 0.35, 2.2, dt)
-    cam.lookAt(-0.9, -0.1, -12)
+    cam.lookAt(-2.2, -0.1, -12)
   })
 
   return <primitive object={scene.group} />
@@ -97,8 +97,8 @@ function Colonnade() {
 
 export default function ContactSpace({ className }) {
   return (
-    <SceneCanvas className={className} camera={{ position: [-1.6, 0.1, 5.2], fov: 50, near: 0.1, far: 60 }}>
-      <fog attach="fog" args={[palette.wineDark, 4, 21]} />
+    <SceneCanvas className={className} camera={{ position: [-2.6, 0.1, 5.2], fov: 50, near: 0.1, far: 60 }}>
+      <fog attach="fog" args={[palette.paper, 4, 21]} />
       <Colonnade />
     </SceneCanvas>
   )

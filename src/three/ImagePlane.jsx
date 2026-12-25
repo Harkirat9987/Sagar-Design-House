@@ -37,22 +37,13 @@ const fragmentShader = /* glsl */ `
   }
 
   void main() {
-    float aspect = uPlane.x / uPlane.y;
     vec2 uv = (vUv - 0.5) / uZoom + 0.5;
     uv.y += uShift;
 
-    vec2 toMouse = (vUv - uMouse) * vec2(aspect, 1.0);
-    float dist = length(toMouse);
-    float ripple = sin(dist * 26.0 - uTime * 2.6) * exp(-dist * 4.5) * 0.0065 * uHover;
-    uv += normalize(toMouse + 1e-5) * ripple;
+    // No cursor ripple or colour split: straight architectural lines must stay straight.
 
     vec2 cuv = coverUv(uv);
-    float split = uVelocity * 0.006 + uHover * 0.0018 * exp(-dist * 3.5);
-    vec3 color = vec3(
-      texture2D(uTexture, cuv + vec2(split, 0.0)).r,
-      texture2D(uTexture, cuv).g,
-      texture2D(uTexture, cuv - vec2(split, 0.0)).b
-    );
+    vec3 color = texture2D(uTexture, cuv).rgb;
 
     float edge = uReveal * 1.15 + sin(vUv.x * 5.0 + uTime * 0.8) * 0.025 * (1.0 - uReveal);
     float alpha = smoothstep(vUv.y - 0.14, vUv.y, edge);
@@ -73,7 +64,7 @@ function Plane({ texture, container }) {
       uImage: { value: new THREE.Vector2(texture.image.width, texture.image.height) },
       uMouse: { value: new THREE.Vector2(0.5, 0.5) },
       uHover: { value: 0 },
-      uZoom: { value: 1.15 },
+      uZoom: { value: 1.12 },
       uShift: { value: 0 },
       uVelocity: { value: 0 },
       uReveal: { value: reduced ? 1 : 0 },
@@ -95,8 +86,8 @@ function Plane({ texture, container }) {
 
     // 0 when the section enters from below, 1 when it leaves at the top
     const progress = clamp01((vh - rect.top) / (vh + rect.height))
-    u.uZoom.value = damp(u.uZoom.value, 1.16 - progress * 0.16, 6, dt)
-    u.uShift.value = (progress - 0.5) * 0.06
+    u.uZoom.value = damp(u.uZoom.value, 1.12 - progress * 0.12, 6, dt)
+    u.uShift.value = (progress - 0.5) * 0.05
 
     const scrollDelta = window.scrollY - state.current.lastScroll
     state.current.lastScroll = window.scrollY
@@ -145,8 +136,10 @@ export default function ImagePlane({ src, container, className, onReady, onError
           result.dispose()
           return
         }
-        result.minFilter = THREE.LinearFilter
-        result.generateMipmaps = false
+        // Mipmaps keep fine detail (slats, louvres) clean when the photo is scaled down
+        result.minFilter = THREE.LinearMipmapLinearFilter
+        result.generateMipmaps = true
+        result.anisotropy = 4
         loaded = result
         setTexture(result)
       },

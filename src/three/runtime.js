@@ -1,15 +1,15 @@
 // Shared, non-React state read inside render loops (avoids re-renders).
 
 export const palette = {
-  paper: '#e5e5e2',
-  paperLight: '#eeefec',
-  paperDeep: '#d7d8d4',
-  ink: '#242421',
-  muted: '#696964',
-  line: '#b6b7b2',
-  wine: '#57343b',
-  wineDark: '#30292a',
-  rose: '#d6b7b5',
+  paper: '#f8f3ed',
+  paperLight: '#fcfaf6',
+  paperDeep: '#ede6dc',
+  ink: '#1d1716',
+  muted: '#6e625c',
+  line: '#dcd3c7',
+  wine: '#5f0e0a',
+  wineDark: '#3c0805',
+  rose: '#bcd1e2',
 }
 
 export const prefersReducedMotion = () =>

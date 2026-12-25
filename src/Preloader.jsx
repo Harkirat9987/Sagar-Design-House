@@ -49,12 +49,7 @@ export default function Preloader({ onReveal }) {
 
   return (
     <div className={leaving ? 'preloader is-leaving' : 'preloader'} aria-hidden="true">
-      <div className="preloader-cube">
-        {['front', 'back', 'left', 'right', 'top', 'bottom'].map((face) => (
-          <span key={face} className={`cube-face cube-${face}`} />
-        ))}
-      </div>
-      <img className="preloader-logo" src={`${import.meta.env.BASE_URL}sagar-design-house.svg`} alt="" />
+      <img className="preloader-logo" src={`${import.meta.env.BASE_URL}sagar-design-house-logo.png`} alt="" />
       <div className="preloader-progress">
         <span style={{ transform: `scaleX(${count / 100})` }} />
       </div>
