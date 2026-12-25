@@ -70,6 +70,12 @@ function App() {
   const closeInquiry = useCallback(() => setInquiryOpen(false), [])
 
   const closeMenu = () => setMenuOpen(false)
+  // Contact buttons open the inquiry pop-up (the #contact link stays as a no-JS fallback)
+  const openInquiry = (event) => {
+    event?.preventDefault()
+    setMenuOpen(false)
+    setInquiryOpen(true)
+  }
 
   const reveal = useCallback(() => {
     markReady()
@@ -130,7 +136,7 @@ function App() {
           <a href="#services"><span>Services</span></a>
           <a href="#philosophy"><span>Explorations</span></a>
         </nav>
-        <a className="header-cta pill-cta pill-cta--sm" href="#contact"><span>Contact Us</span><span className="pill-cta-icon"><ArrowUpRight size={16} strokeWidth={1.6} /></span></a>
+        <a className="header-cta pill-cta pill-cta--sm" href="#contact" aria-haspopup="dialog" onClick={openInquiry}><span>Contact Us</span><span className="pill-cta-icon"><ArrowUpRight size={16} strokeWidth={1.6} /></span></a>
         <button
           className="menu-toggle"
           type="button"
@@ -148,7 +154,7 @@ function App() {
             <a href="#work" onClick={closeMenu}><span>02</span>Our Works <ArrowUpRight size={20} /></a>
             <a href="#services" onClick={closeMenu}><span>03</span>Services <ArrowUpRight size={20} /></a>
             <a href="#philosophy" onClick={closeMenu}><span>04</span>Explorations <ArrowUpRight size={20} /></a>
-            <a href="#contact" onClick={closeMenu}><span>05</span>Contact Us <ArrowUpRight size={20} /></a>
+            <a href="#contact" aria-haspopup="dialog" onClick={openInquiry}><span>05</span>Contact Us <ArrowUpRight size={20} /></a>
           </div>
         </nav>
       </header>
@@ -224,7 +230,7 @@ function App() {
               </a>
             ))}
           </div>
-          <a className="pill-cta reveal-item" href="#contact"><span>Discuss a Project</span><span className="pill-cta-icon"><ArrowUpRight size={20} strokeWidth={1.6} /></span></a>
+          <a className="pill-cta reveal-item" href="#contact" aria-haspopup="dialog" onClick={openInquiry}><span>Discuss a Project</span><span className="pill-cta-icon"><ArrowUpRight size={20} strokeWidth={1.6} /></span></a>
         </section>
 
         <section className="philosophy section-pad" id="philosophy" data-reveal>
@@ -245,7 +251,7 @@ function App() {
           )}
           <div className="contact-body reveal-item">
             <h2>Have an idea?<br /><em>Let's give it space.</em></h2>
-            <button className="pill-cta contact-cta" type="button" aria-haspopup="dialog" onClick={() => setInquiryOpen(true)}><span>Start a Conversation</span><span className="pill-cta-icon"><ArrowUpRight size={18} strokeWidth={1.6} /></span></button>
+            <button className="pill-cta contact-cta" type="button" aria-haspopup="dialog" onClick={openInquiry}><span>Start a Conversation</span><span className="pill-cta-icon"><ArrowUpRight size={18} strokeWidth={1.6} /></span></button>
           </div>
         </section>
       </main>
@@ -259,7 +265,7 @@ function App() {
             <a href="#work">Work</a>
             <a href="#philosophy">Explorations</a>
             <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#contact" aria-haspopup="dialog" onClick={openInquiry}>Contact</a>
           </nav>
           <div className="footer-contact" id="contact-details">
             <p><span>Email:</span> [Studio Email]</p>
