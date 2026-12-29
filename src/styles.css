@@ -1081,3 +1081,8 @@ p { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphen
 .wordmark img { height: 112px; }
 @media (max-width: 900px) { .wordmark img { height: 92px; } }
 @media (max-width: 680px) { .wordmark img { height: 78px; } }
+
+/* Larger footer logo, matching the header increase */
+.footer-wordmark img { height: 156px; }
+@media (max-width: 900px) { .footer-wordmark img { height: 132px; } }
+@media (max-width: 680px) { .footer-wordmark img { height: 116px; } }
