@@ -1076,3 +1076,8 @@ p { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphen
 @media (max-width: 680px) { .hero-visual { min-height: 300px; aspect-ratio: auto; } }
 /* Mobile: full-width text column so justified lines don't open wide gaps */
 @media (max-width: 680px) { .intro-copy, .philosophy-copy { padding-left: 0; } }
+
+/* Larger header logo */
+.wordmark img { height: 112px; }
+@media (max-width: 900px) { .wordmark img { height: 92px; } }
+@media (max-width: 680px) { .wordmark img { height: 78px; } }
