@@ -3,7 +3,7 @@ import Lenis from 'lenis'
 import { prefersReducedMotion } from './three/runtime.js'
 
 /** Inertial smooth scrolling; native scrolling is kept for reduced motion. */
-export function useSmoothScroll(enabled) {
+export function useSmoothScroll(enabled, resetKey) {
   useEffect(() => {
     if (!enabled || prefersReducedMotion()) return undefined
     const offset = window.matchMedia('(max-width: 680px)').matches ? -70 : -85
@@ -16,14 +16,14 @@ export function useSmoothScroll(enabled) {
       cancelAnimationFrame(frame)
       lenis.destroy()
     }
-  }, [enabled])
+  }, [enabled, resetKey])
 }
 
 /**
  * Writes a 0..1 `--p` custom property on every `[data-depth]` element as it
  * travels up the viewport, for CSS-driven perspective transforms.
  */
-export function useScrollDepth() {
+export function useScrollDepth(resetKey) {
   useEffect(() => {
     const elements = [...document.querySelectorAll('[data-depth]')]
     if (!elements.length) return undefined
@@ -52,7 +52,7 @@ export function useScrollDepth() {
       window.removeEventListener('resize', request)
       if (frame !== null) cancelAnimationFrame(frame)
     }
-  }, [])
+  }, [resetKey])
 }
 
 /** Spring-smoothed 3D tilt with a moving highlight, for pointer devices. */

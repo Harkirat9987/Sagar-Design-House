@@ -1,14 +1,25 @@
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Preloader from './Preloader.jsx'
 import ProjectCarousel from './ProjectCarousel.jsx'
 import InquiryForm from './InquiryForm.jsx'
+import { PAGES, PAGE_COMPONENTS } from './pages.jsx'
 import { useScrollDepth, useSmoothScroll } from './motion.js'
 import { hasWebGL, markReady } from './three/runtime.js'
 
 const HeroModel = lazy(() => import('./three/HeroModel.jsx'))
 const ImagePlane = lazy(() => import('./three/ImagePlane.jsx'))
 const ContactSpace = lazy(() => import('./three/ContactSpace.jsx'))
+
+const HOME_TITLE = 'Sagar Design House — Independent Design Practice'
+
+// Inner pages live at #/about, #/works, … ; any other hash (or none) is the homepage
+const routeFromHash = () => {
+  const hash = window.location.hash
+  if (!hash.startsWith('#/')) return 'home'
+  const slug = hash.slice(2).split(/[?#/]/)[0]
+  return PAGE_COMPONENTS[slug] ? slug : 'home'
+}
 
 const HERO_IMAGE = `${import.meta.env.BASE_URL}hero-visual.jpg`
 
@@ -67,6 +78,7 @@ function App() {
   const [heroGl, setHeroGl] = useState('pending')
   const heroVisual = useRef(null)
   const [inquiryOpen, setInquiryOpen] = useState(false)
+  const [route, setRoute] = useState(routeFromHash)
   const closeInquiry = useCallback(() => setInquiryOpen(false), [])
 
   const closeMenu = () => setMenuOpen(false)
@@ -85,8 +97,24 @@ function App() {
   const heroGlReady = useCallback(() => setHeroGl('ready'), [])
   const heroGlFailed = useCallback(() => setHeroGl('failed'), [])
 
-  useSmoothScroll(ready)
-  useScrollDepth()
+  useEffect(() => {
+    const onHashChange = () => setRoute(routeFromHash())
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  // A new page starts at the top, with the menu closed and its own title
+  useLayoutEffect(() => {
+    setMenuOpen(false)
+    if (route !== 'home' || window.location.hash === '' || window.location.hash === '#top') {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    }
+    const page = PAGES.find((item) => item.slug === route)
+    document.title = page ? `${page.title} — Sagar Design House` : HOME_TITLE
+  }, [route])
+
+  useSmoothScroll(ready, route)
+  useScrollDepth(route)
 
   useEffect(() => {
     document.documentElement.classList.toggle('is-loading', !ready)
@@ -111,7 +139,7 @@ function App() {
 
     sections.forEach((section) => observer.observe(section))
     return () => observer.disconnect()
-  }, [])
+  }, [route])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -131,10 +159,9 @@ function App() {
           <img src={`${import.meta.env.BASE_URL}sagar-design-house-logo.png`} alt="Sagar Design House" />
         </a>
         <nav className="header-nav" aria-label="Primary">
-          <a href="#about"><span>About Us</span></a>
-          <a href="#work"><span>Our Works</span></a>
-          <a href="#services"><span>Services</span></a>
-          <a href="#philosophy"><span>Explorations</span></a>
+          {PAGES.filter((page) => page.slug !== 'contact').map((page) => (
+            <a key={page.slug} href={`#/${page.slug}`} aria-current={route === page.slug ? 'page' : undefined}><span>{page.label}</span></a>
+          ))}
         </nav>
         <a className="header-cta pill-cta pill-cta--sm" href="#contact" aria-haspopup="dialog" onClick={openInquiry}><span>Contact Us</span><span className="pill-cta-icon"><ArrowUpRight size={16} strokeWidth={1.6} /></span></a>
         <button
@@ -150,16 +177,15 @@ function App() {
         </button>
         <nav id="site-menu" className={menuOpen ? 'primary-nav is-open' : 'primary-nav'} aria-label="Main navigation" aria-hidden={!menuOpen}>
           <div className="menu-links">
-            <a href="#about" onClick={closeMenu}><span>01</span>About Us <ArrowUpRight size={20} /></a>
-            <a href="#work" onClick={closeMenu}><span>02</span>Our Works <ArrowUpRight size={20} /></a>
-            <a href="#services" onClick={closeMenu}><span>03</span>Services <ArrowUpRight size={20} /></a>
-            <a href="#philosophy" onClick={closeMenu}><span>04</span>Explorations <ArrowUpRight size={20} /></a>
-            <a href="#contact" aria-haspopup="dialog" onClick={openInquiry}><span>05</span>Contact Us <ArrowUpRight size={20} /></a>
+            {PAGES.map((page, index) => (
+              <a key={page.slug} href={`#/${page.slug}`} onClick={closeMenu} aria-current={route === page.slug ? 'page' : undefined}><span>0{index + 1}</span>{page.label} <ArrowUpRight size={20} /></a>
+            ))}
           </div>
         </nav>
       </header>
 
       <main id="top">
+        {route === 'home' ? (<>
         <section className={webgl ? 'hero has-scene' : 'hero'} aria-labelledby="hero-title">
           {webgl && (
             <Suspense fallback={null}>
@@ -254,6 +280,10 @@ function App() {
             <button className="pill-cta contact-cta" type="button" aria-haspopup="dialog" onClick={openInquiry}><span>Start a Conversation</span><span className="pill-cta-icon"><ArrowUpRight size={18} strokeWidth={1.6} /></span></button>
           </div>
         </section>
+        </>) : (() => {
+          const Page = PAGE_COMPONENTS[route]
+          return <div className="page" key={route}><Page onInquire={openInquiry} /></div>
+        })()}
       </main>
 
       <footer className="site-footer" data-reveal>
@@ -262,10 +292,10 @@ function App() {
             <img src={`${import.meta.env.BASE_URL}sagar-design-house-logo.png`} alt="Sagar Design House" />
           </a>
           <nav className="footer-nav" aria-label="Footer navigation">
-            <a href="#work">Work</a>
-            <a href="#philosophy">Explorations</a>
-            <a href="#about">About</a>
-            <a href="#contact" aria-haspopup="dialog" onClick={openInquiry}>Contact</a>
+            <a href="#/works">Work</a>
+            <a href="#/explorations">Explorations</a>
+            <a href="#/about">About</a>
+            <a href="#/contact">Contact</a>
           </nav>
           <div className="footer-contact" id="contact-details">
             <p><span>Email:</span> [Studio Email]</p>
